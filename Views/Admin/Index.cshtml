@@ -1,0 +1,62 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container py-4">
+
+    <h1 class="fw-bold">Admin Dashboard</h1>
+    <p class="text-muted">
+        Welcome to the VetCare management system.
+    </p>
+
+    <hr />
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="card bg-primary text-white shadow-sm">
+                <div class="card-body">
+                    <h5>Total Services</h5>
+                    <h1>@ViewBag.TotalServices</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-success text-white shadow-sm">
+                <div class="card-body">
+                    <h5>Veterinarians</h5>
+                    <h1>@ViewBag.TotalVeterinarians</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-info text-dark shadow-sm">
+                <div class="card-body">
+                    <h5>Registered Pets</h5>
+                    <h1>@ViewBag.TotalPets</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-dark text-white shadow-sm">
+                <div class="card-body">
+                    <h5>Total Appointments</h5>
+                    <h1>@ViewBag.TotalAppointments</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <div class="card bg-warning shadow-sm">
+                <div class="card-body">
+                    <h5>Pending Appointments</h5>
+                    <h1>@ViewBag.PendingAppointments</h1>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

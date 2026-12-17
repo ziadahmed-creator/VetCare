@@ -22,6 +22,11 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    await DbInitializer.InitializeAsync(
+        scope.ServiceProvider);
+}
 
 if (app.Environment.IsDevelopment())
 {

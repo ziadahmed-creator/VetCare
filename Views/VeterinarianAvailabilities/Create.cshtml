@@ -1,0 +1,70 @@
+@model VetCare.Models.VeterinarianAvailability
+
+@{
+    ViewData["Title"] = "Add Availability";
+}
+
+<h1>Add Veterinarian Availability</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="mb-3">
+                <label class="form-label">Veterinarian</label>
+                <select asp-for="VeterinarianId"
+                        asp-items="ViewBag.VeterinarianId"
+                        class="form-select">
+                    <option value="">Select veterinarian</option>
+                </select>
+                <span asp-validation-for="VeterinarianId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Day of Week</label>
+                <select asp-for="DayOfWeek"
+                        asp-items="Html.GetEnumSelectList<DayOfWeek>()"
+                        class="form-select">
+                </select>
+                <span asp-validation-for="DayOfWeek"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Start Time</label>
+                <input asp-for="StartTime" type="time"
+                       class="form-control" />
+                <span asp-validation-for="StartTime"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">End Time</label>
+                <input asp-for="EndTime" type="time"
+                       class="form-control" />
+                <span asp-validation-for="EndTime"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Save Availability
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Back to List
+            </a>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

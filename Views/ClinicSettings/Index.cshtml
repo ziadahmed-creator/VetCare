@@ -1,0 +1,72 @@
+@model IEnumerable<VetCare.Models.ClinicSettings>
+
+@{
+    ViewData["Title"] = "Clinic Working Hours";
+}
+
+<h1>Clinic Working Hours</h1>
+
+<p class="text-muted">
+    Manage the clinic's weekly opening and closing hours.
+</p>
+
+<a asp-action="Create" class="btn btn-success mb-3">
+    Add Working Hours
+</a>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Day</th>
+            <th>Opening Time</th>
+            <th>Closing Time</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model.OrderBy(
+            c => ((int)c.DayOfWeek + 6) % 7))
+        {
+            <tr>
+                <td>@item.DayOfWeek</td>
+
+                <td>
+                    @(item.IsClosed ? "-" : item.OpeningTime.ToString("HH:mm"))
+                </td>
+
+                <td>
+                    @(item.IsClosed ? "-" : item.ClosingTime.ToString("HH:mm"))
+                </td>
+
+                <td>
+                    @if (item.IsClosed)
+                    {
+                        <span class="badge bg-danger">Closed</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Open</span>
+                    }
+                </td>
+
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id"
+                       class="btn btn-sm btn-primary">Edit</a>
+
+                    <a asp-action="Details" asp-route-id="@item.Id"
+                       class="btn btn-sm btn-info">Details</a>
+
+                    <a asp-action="Delete" asp-route-id="@item.Id"
+                       class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Admin" asp-action="Index"
+   class="btn btn-secondary">
+    Back to Dashboard
+</a>

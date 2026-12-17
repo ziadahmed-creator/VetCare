@@ -1,0 +1,72 @@
+@model VetCare.Models.ClinicSettings
+
+@{
+    ViewData["Title"] = "Edit Clinic Working Hours";
+}
+
+<h1>Edit Clinic Working Hours</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label class="form-label">Day of Week</label>
+                <select asp-for="DayOfWeek"
+                        asp-items="Html.GetEnumSelectList<DayOfWeek>()"
+                        class="form-select">
+                </select>
+                <span asp-validation-for="DayOfWeek"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Opening Time</label>
+                <input asp-for="OpeningTime" type="time"
+                       asp-format="{0:HH:mm}"
+                       class="form-control" />
+                <span asp-validation-for="OpeningTime"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Closing Time</label>
+                <input asp-for="ClosingTime" type="time"
+                       asp-format="{0:HH:mm}"
+                       class="form-control" />
+                <span asp-validation-for="ClosingTime"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-4">
+                <input asp-for="IsClosed"
+                       class="form-check-input" />
+                <label asp-for="IsClosed"
+                       class="form-check-label">
+                    Clinic is closed on this day
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Save Changes
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Back to List
+            </a>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
