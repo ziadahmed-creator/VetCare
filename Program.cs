@@ -1,3 +1,4 @@
+﻿using ModelContextProtocol.AspNetCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VetCare.Data;
@@ -19,7 +20,29 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
 .AddRoles<IdentityRole>()
 .AddEntityFrameworkStores<ApplicationDbContext>();
 
+builder.Services.AddScoped<VetCare.Services.BookingService>();
+builder.Services.AddScoped<VetCare.Services.PatientRecordsService>();
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddAuthentication()
+    .AddBearerToken("VetCareMcp", options =>
+    {
+        options.BearerTokenExpiration = TimeSpan.FromMinutes(30);
+    });
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("McpMember", policy =>
+    {
+        policy.AddAuthenticationSchemes("VetCareMcp");
+        policy.RequireAuthenticatedUser();
+        policy.RequireRole("Üye");
+    });
+});
+
+builder.Services.AddMcpServer()
+    .WithHttpTransport()
+    .WithTools<VetCare.Mcp.VetCareTools>();
 
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
@@ -51,7 +74,13 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+app.MapControllers();
+
 app.MapRazorPages()
     .WithStaticAssets();
 
+app.MapMcp("/mcp").RequireAuthorization("McpMember");
+
 app.Run();
+
+

@@ -1,0 +1,58 @@
+﻿@model IEnumerable<VetCare.Models.VaccinationRecord>
+
+@{
+    ViewData["Title"] = "Vaccination Records";
+    var manageableIds = (HashSet<int>)ViewBag.ManageablePetIds;
+}
+
+<h1>Vaccination Records</h1>
+
+@if (User.IsInRole("Admin") || User.IsInRole("Veteriner"))
+{
+    <a asp-action="Create" class="btn btn-success mb-3">
+        Add Vaccination
+    </a>
+}
+
+<div class="table-responsive">
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Pet</th>
+            <th>Vaccine</th>
+            <th>Vaccination Date</th>
+            <th>Next Dose</th>
+            <th>Notes</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var record in Model)
+        {
+            <tr>
+                <td>@record.Pet?.Name</td>
+                <td>@record.VaccineName</td>
+                <td>@record.VaccinationDate.ToString("dd.MM.yyyy")</td>
+                <td>@(record.NextDoseDate?.ToString("dd.MM.yyyy") ?? "-")</td>
+                <td>@record.Notes</td>
+                <td>
+                    @if (manageableIds.Contains(record.PetId))
+                    {
+                        <a asp-action="Edit" asp-route-id="@record.Id"
+                           class="btn btn-sm btn-primary">Edit</a>
+
+                        <form asp-action="Delete"
+                              asp-route-id="@record.Id"
+                              method="post" class="d-inline"
+                              onsubmit="return confirm('Delete this record?');">
+                            <button class="btn btn-sm btn-danger">
+                                Delete
+                            </button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>

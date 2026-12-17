@@ -75,7 +75,36 @@
                             </li>
                         }
 
-                    </ul>
+                                            @if (User.IsInRole("Üye"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
+                                   asp-area="" asp-controller="Pets"
+                                   asp-action="Index">My Pets</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
+                                   asp-area="" asp-controller="McpAccess"
+                                   asp-action="Index">MCP Access</a>
+                            </li>
+                        }
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
+                                   asp-area="" asp-controller="Appointments"
+                                   asp-action="Index">Appointments</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
+                                   asp-area="" asp-controller="Vaccinations"
+                                   asp-action="Index">Vaccinations</a>
+                            </li>
+                        }
+</ul>
 
                     <partial name="_LoginPartial" />
 

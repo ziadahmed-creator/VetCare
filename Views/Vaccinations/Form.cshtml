@@ -1,0 +1,53 @@
+﻿@model VetCare.Models.VaccinationRecord
+
+@{
+    var action = Model.Id == 0 ? "Create" : "Edit";
+    ViewData["Title"] = Model.Id == 0
+        ? "Add Vaccination" : "Edit Vaccination";
+}
+
+<h1>@ViewData["Title"]</h1>
+<hr />
+
+<form asp-action="@action" asp-route-id="@Model.Id"
+      method="post" class="col-md-6">
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label class="form-label">Pet</label>
+        <select asp-for="PetId" asp-items="ViewBag.PetId"
+                class="form-select">
+            <option value="">Select pet</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Vaccine Name</label>
+        <input asp-for="VaccineName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Vaccination Date</label>
+        <input asp-for="VaccinationDate" type="date"
+               asp-format="{0:yyyy-MM-dd}" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Next Dose Date</label>
+        <input asp-for="NextDoseDate" type="date"
+               asp-format="{0:yyyy-MM-dd}" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label"></label>
+        <textarea asp-for="Notes" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Record</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

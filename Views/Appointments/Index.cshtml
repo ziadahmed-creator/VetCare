@@ -1,0 +1,107 @@
+﻿@model IEnumerable<VetCare.Models.Appointment>
+@using VetCare.Models
+@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "Appointments";
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+}
+
+<h1>@(User.IsInRole("Veteriner") ? "Veterinarian Dashboard" : "Appointments")</h1>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (User.IsInRole("Üye"))
+{
+    <a asp-action="Create" class="btn btn-success mb-3">
+        Book Appointment
+    </a>
+}
+
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Pet</th>
+            <th>Service</th>
+            <th>Veterinarian</th>
+            <th>Date and Time</th>
+            <th>Duration</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Examination Notes / Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        var isOwner = item.Pet?.OwnerId == userId;
+        var isAssignedVet = User.IsInRole("Veteriner") &&
+                            item.Veterinarian?.UserId == userId;
+        var canManage = User.IsInRole("Admin") || isAssignedVet;
+
+        <tr>
+            <td>@item.Pet?.Name</td>
+            <td>@item.ClinicService?.Name</td>
+            <td>@item.Veterinarian?.FullName</td>
+            <td>@item.AppointmentDateTime.ToString("dd.MM.yyyy HH:mm")</td>
+            <td>@item.DurationMinutes min</td>
+            <td>@item.Price.ToString("F2") TL</td>
+            <td><span class="badge bg-secondary">@item.Status</span></td>
+            <td>
+                @if (item.Status == AppointmentStatus.Pending && canManage)
+                {
+                    <form asp-action="ChangeStatus" method="post">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button name="operation" value="Approve"
+                                class="btn btn-sm btn-success">Approve</button>
+                        <button name="operation" value="Reject"
+                                class="btn btn-sm btn-danger">Reject</button>
+                    </form>
+                }
+
+                @if (isAssignedVet &&
+                    (item.Status == AppointmentStatus.Approved ||
+                     item.Status == AppointmentStatus.Completed))
+                {
+                    <form asp-action="ChangeStatus" method="post" class="mt-2">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <textarea name="notes" class="form-control mb-2"
+                                  maxlength="2000" required
+                                  placeholder="Examination notes">@item.ExaminationNotes</textarea>
+                        <button name="operation" value="Complete"
+                                class="btn btn-sm btn-primary">
+                            Save Examination
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <p>@item.ExaminationNotes</p>
+                }
+
+                @if (isOwner && item.Status == AppointmentStatus.Pending)
+                {
+                    <a asp-action="Edit" asp-route-id="@item.Id"
+                       class="btn btn-sm btn-primary">Edit</a>
+                }
+
+                @if ((isOwner || User.IsInRole("Admin")) &&
+                    (item.Status == AppointmentStatus.Pending ||
+                     item.Status == AppointmentStatus.Rejected))
+                {
+                    <form asp-action="Delete" asp-route-id="@item.Id"
+                          method="post" class="d-inline"
+                          onsubmit="return confirm('Delete this appointment?');">
+                        <button class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>

@@ -1,0 +1,107 @@
+﻿@model VetCare.Models.AppointmentForm
+
+@{
+    var action = Model.Id == 0 ? "Create" : "Edit";
+    ViewData["Title"] = Model.Id == 0
+        ? "Book Appointment" : "Edit Appointment";
+}
+
+<h1>@ViewData["Title"]</h1>
+<hr />
+
+<form asp-action="@action" asp-route-id="@Model.Id"
+      method="post" class="col-md-6">
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label class="form-label">Pet</label>
+        <select asp-for="PetId" asp-items="ViewBag.PetId"
+                class="form-select">
+            <option value="">Select pet</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Service</label>
+        <select asp-for="ClinicServiceId"
+                asp-items="ViewBag.ClinicServiceId" class="form-select">
+            <option value="">Select service</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Veterinarian</label>
+        <select asp-for="VeterinarianId"
+                asp-items="ViewBag.VeterinarianId" class="form-select">
+            <option value="">Select veterinarian</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Appointment Date and Time</label>
+        <input asp-for="AppointmentDateTime" type="datetime-local"
+               asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+    </div>
+
+    <button type="button" id="findSlots"
+            class="btn btn-outline-primary mb-3">
+        Find Available Times
+    </button>
+
+    <div id="availableSlots" class="mb-3"></div>
+    <button type="submit" class="btn btn-success">Save Appointment</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script>
+        $("#findSlots").on("click", function () {
+            const serviceId = $("#ClinicServiceId").val();
+            const date = $("#AppointmentDateTime").val().split("T")[0];
+            const results = $("#availableSlots");
+
+            results.empty();
+
+            if (!serviceId || !date) {
+                results.text("Select a service and appointment date.");
+                return;
+            }
+
+            results.text("Loading available times...");
+
+            $.getJSON("/api/vetcare/availability", {
+                serviceId: serviceId,
+                date: date
+            })
+            .done(function (slots) {
+                results.empty();
+
+                if (slots.length === 0) {
+                    results.text("No appointments available for this date.");
+                    return;
+                }
+
+                slots.forEach(function (slot) {
+                    $("<button>")
+                        .attr("type", "button")
+                        .addClass("btn btn-outline-success btn-sm m-1")
+                        .text(slot.veterinarianName + " - " +
+                              slot.start.substring(11, 16) +
+                              " (" + slot.price + " TL)")
+                        .on("click", function () {
+                            $("#VeterinarianId").val(slot.veterinarianId);
+                            $("#AppointmentDateTime")
+                                .val(slot.start.substring(0, 16));
+                        })
+                        .appendTo(results);
+                });
+            })
+            .fail(function () {
+                results.text("Unable to load available appointments.");
+            });
+        });
+    </script>
+}
+

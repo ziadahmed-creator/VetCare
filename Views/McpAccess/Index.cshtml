@@ -1,0 +1,65 @@
+﻿@{
+    ViewData["Title"] = "MCP Access";
+}
+
+<h1>MCP Access</h1>
+
+<p>Connect your MCP client to VetCare using a temporary token.</p>
+
+<div class="alert alert-warning">
+    Your token is private and expires after 30 minutes.
+</div>
+
+<p><strong>Server:</strong> https://localhost:7077/mcp</p>
+
+<form asp-action="Token" method="post" id="tokenForm">
+    <button class="btn btn-primary">Generate Access Token</button>
+</form>
+
+<div id="tokenPanel" class="mt-3" hidden>
+    <input type="password" id="tokenValue"
+           class="form-control mb-2" readonly />
+
+    <button type="button" id="copyToken" class="btn btn-success">
+        Copy Authorization Header
+    </button>
+</div>
+
+<p id="tokenStatus" class="mt-3"></p>
+
+@section Scripts {
+    <script>
+        $("#tokenForm").on("submit", async function (event) {
+            event.preventDefault();
+
+            try {
+                const response = await fetch(this.action, {
+                    method: "POST",
+                    body: new FormData(this),
+                    credentials: "same-origin"
+                });
+
+                if (!response.ok)
+                    throw new Error("Unable to generate token.");
+
+                const data = await response.json();
+
+                $("#tokenValue").val("Bearer " + data.accessToken);
+                $("#tokenPanel").prop("hidden", false);
+                $("#tokenStatus").text("Token generated successfully.");
+            } catch {
+                $("#tokenStatus").text("Token generation failed.");
+            }
+        });
+
+        $("#copyToken").on("click", async function () {
+            try {
+                await navigator.clipboard.writeText($("#tokenValue").val());
+                $("#tokenStatus").text("Copied! Paste it into MCP Inspector.");
+            } catch {
+                $("#tokenValue").attr("type", "text").select();
+                $("#tokenStatus").text("Press Ctrl+C to copy.");
+            }
+        });
+    </script>
+}

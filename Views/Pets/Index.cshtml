@@ -1,0 +1,54 @@
+﻿@model IEnumerable<VetCare.Models.Pet>
+
+@{
+    ViewData["Title"] = "My Pets";
+}
+
+<h1>My Pets</h1>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<a asp-action="Create" class="btn btn-success mb-3">Add Pet</a>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Species</th>
+                <th>Breed</th>
+                <th>Birth Date</th>
+                <th>Weight (kg)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var pet in Model)
+        {
+            <tr>
+                <td>@pet.Name</td>
+                <td>@pet.Species</td>
+                <td>@pet.Breed</td>
+                <td>@pet.BirthDate.ToString("dd.MM.yyyy")</td>
+                <td>@pet.Weight</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@pet.Id"
+                       class="btn btn-sm btn-info">Details</a>
+
+                    <a asp-action="Edit" asp-route-id="@pet.Id"
+                       class="btn btn-sm btn-primary">Edit</a>
+
+                    <form asp-action="Delete" asp-route-id="@pet.Id"
+                          method="post" class="d-inline"
+                          onsubmit="return confirm('Delete this pet?');">
+                        <button class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
