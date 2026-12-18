@@ -29,3 +29,151 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+/* VetCare theme */
+html {
+    min-height: 100%;
+    font-size: 16px;
+}
+
+body {
+    background: #f4f8f7;
+    color: #203b3b;
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin-bottom: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body > .container {
+    flex: 1;
+}
+
+.navbar {
+    background: #ffffff !important;
+    padding: 15px 20px;
+}
+
+.navbar-brand {
+    color: #087c70 !important;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -1px;
+}
+
+.navbar .nav-link {
+    font-weight: 500;
+    border-radius: 8px;
+}
+
+.navbar .nav-link:hover {
+    background: #e7f5f1;
+    color: #087c70 !important;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+main {
+    padding-top: 24px;
+}
+
+.vet-hero {
+    background: linear-gradient(115deg, #064a45, #158f80);
+    border-radius: 24px;
+    padding: clamp(28px, 6vw, 75px);
+    color: white;
+}
+
+.vet-hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    max-width: 700px;
+    line-height: 1.05;
+}
+
+.vet-hero p {
+    max-width: 550px;
+    line-height: 1.7;
+    margin: 25px 0;
+    font-size: 1.15rem;
+}
+
+.vet-card, .card {
+    background: white;
+    border: 1px solid #dde9e5;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 5px 18px rgba(21,60,51,0.04);
+}
+
+.vet-card {
+    height: 100%;
+}
+
+.vet-card p {
+    color: #60736f;
+}
+
+.vet-icon {
+    color: #087c70;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+a {
+    color: #087c70;
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.btn-primary, .btn-success {
+    background: #087c70;
+    border-color: #087c70;
+}
+
+.btn-primary:hover, .btn-success:hover {
+    background: #055f55;
+    border-color: #055f55;
+}
+
+.form-control, .form-select {
+    border-radius: 9px;
+    border-color: #ccdcd7;
+    padding: 10px 12px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #158f80;
+    box-shadow: 0 0 0 .2rem rgba(21,143,128,.15);
+}
+
+.table {
+    background: white;
+    border-color: #e2eae7;
+    --bs-table-striped-bg: #f0f7f5;
+}
+
+.table th {
+    background: #e3f1ed;
+    color: #174d46;
+    padding: 14px;
+}
+
+.table td {
+    padding: 14px;
+    vertical-align: middle;
+}
+
+.footer {
+    position: static !important;
+    background: white;
+    margin-top: 35px;
+    line-height: 1.5 !important;
+    padding: 18px 0;
+    width: 100%;
+}
